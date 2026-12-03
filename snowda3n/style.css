@@ -130,7 +130,17 @@ svg.mo.crescent { left: 50%; top: 46%; width: calc(var(--u) * 46); height: calc(
 .st-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .pill { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid var(--ink); background: transparent; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 13px; cursor: pointer; }
 .pill.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.st-nav { display: flex; gap: 10px; margin-top: 28px; }
+.st-nav { display: flex; gap: 10px; margin-top: 20px; }
+.lyrics-wrap { margin-top: 26px; padding-top: 14px; border-top: 1px solid rgba(23,24,28,.15); }
+.lyrics { max-height: 34vh; overflow-y: auto; margin-top: 4px; padding: 14px 4px 14px 0; font-family: var(--zh); font-size: 17px; line-height: 2.1; scrollbar-width: thin; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.lyrics p { margin: 0; opacity: .5; transition: opacity .3s, transform .3s; }
+.lyrics.untimed p { opacity: .9; }
+.lyrics p.gap { height: 1.1em; }
+.lyrics p[data-t] { cursor: pointer; }
+.lyrics p[data-t]:hover { opacity: .8; }
+.lyrics p.on { opacity: 1; transform: translateX(6px); }
+.lyrics .empty { margin: 0; font-family: var(--sans); font-size: 12px; opacity: .55; }
+.stage-info { max-height: calc(100vh - 80px); }
 .st-nav .round { width: 44px; height: 44px; background: transparent; }
 .about-body { max-width: 520px; font-size: 15px; line-height: 1.9; }
 .about-links { display: flex; gap: 20px; font-family: var(--display); font-weight: 700; font-size: 13px; }
@@ -161,7 +171,8 @@ svg.mo.crescent { left: 50%; top: 46%; width: calc(var(--u) * 46); height: calc(
   .stage { flex-direction: column; justify-content: flex-start; gap: 24px; padding: 88px 20px 40px; }
   .close { right: 16px; top: 20px; }
   .stage-media-wrap { width: 100%; display: flex; justify-content: center; }
-  .stage-info { flex: 0 0 auto; width: 100%; }
+  .stage-info { flex: 0 0 auto; width: 100%; max-height: none; }
+  .lyrics { max-height: none; -webkit-mask-image: none; mask-image: none; }
   .st-title { font-size: 40px; }
   .media.video { width: 100%; }
   .media.cover { width: min(100%, 360px); }

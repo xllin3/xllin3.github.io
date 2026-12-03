@@ -9,6 +9,10 @@
 //   bvid     B站视频 BV 号，例如 'BV1xx411c7mD'。填了就会在弹窗里嵌入播放器
 //   bilibili / netease  这首歌的单独链接（可选），留空就用下面 SITE.links 的主页
 //   kind     'PV' / 'MV' 表示有影像；'COVER' 表示只有封面
+//   lyrics   歌词，写在两个反引号 `` 之间，可以换行。两种写法都行：
+//            普通文本：每行一句，空一行表示分段
+//            带时间轴（LRC，网易云可导出）：[00:12.30]第一句歌词
+//            带时间轴时，播放这首歌会自动滚动并高亮当前句，点某一句可跳到那里
 //
 // 歌曲顺序就是轨道上的顺序，增删歌曲直接增删条目即可。
 
@@ -32,48 +36,56 @@ window.SONGS = [
     no: '01', title: '水星刑克', kind: 'PV',
     credits: '词 町尔 · 曲 / 和声 残雪', meta: 'C 大调 · 94 BPM · PV 定稿',
     poster: '', audio: '', bvid: '', bilibili: '', netease: '',
+    lyrics: ``,
     art: 'linear-gradient(180deg, #ECEEF1 0%, #CDD2DA 100%)', motif: 'sphere'
   },
   {
     no: '02', title: '浓缩蓝鲸', kind: 'MV',
     credits: '词曲 残雪', meta: 'MV 制作中',
     poster: '', audio: '', bvid: '', bilibili: '', netease: '',
+    lyrics: ``,
     art: 'linear-gradient(180deg, #DDE6F1 0%, #A3B8D4 100%)', motif: 'horizon'
   },
   {
     no: '03', title: '扫地机器人', kind: 'COVER',
     credits: '词曲 残雪', meta: 'City Pop',
     poster: '', audio: '', bvid: '', bilibili: '', netease: '',
+    lyrics: ``,
     art: 'linear-gradient(160deg, #F1E9DF 0%, #E0D2C3 100%)', motif: 'circle'
   },
   {
     no: '04', title: '聊斋', kind: 'COVER',
     credits: '词曲 残雪', meta: '古风 · A 小调 · 男女声合唱',
     poster: '', audio: '', bvid: '', bilibili: '', netease: '',
+    lyrics: ``,
     art: 'linear-gradient(180deg, #EFEBE6 0%, #DAD3CA 100%)', motif: 'ink'
   },
   {
     no: '05', title: '听雨', kind: 'COVER',
     credits: '词曲 残雪', meta: '古风 · 升 C 小调',
     poster: '', audio: '', bvid: '', bilibili: '', netease: '',
+    lyrics: ``,
     art: 'repeating-linear-gradient(90deg, rgba(40,60,60,0.07) 0 1px, transparent 1px 9px), linear-gradient(180deg, #E4EBE8 0%, #C9D7D2 100%)', motif: 'none'
   },
   {
     no: '06', title: '如兰', kind: 'COVER',
     credits: '词曲 残雪', meta: '古风 · 《九义人》',
     poster: '', audio: '', bvid: '', bilibili: '', netease: '',
+    lyrics: ``,
     art: 'linear-gradient(180deg, #E8EFE8 0%, #D0DDD2 100%)', motif: 'leaf'
   },
   {
     no: '07', title: '月宫姨妈歌', kind: 'COVER',
     credits: '词曲 残雪', meta: '原创',
     poster: '', audio: '', bvid: '', bilibili: '', netease: '',
+    lyrics: ``,
     art: 'linear-gradient(180deg, #EEEAF4 0%, #D5CFE5 100%)', motif: 'crescent'
   },
   {
     no: '08', title: '如今我正变成我自己的树', kind: 'COVER',
     credits: '词曲 残雪', meta: '民谣 · Becoming My Own Tree',
     poster: '', audio: '', bvid: '', bilibili: '', netease: '',
+    lyrics: ``,
     art: 'linear-gradient(180deg, #EDEEE6 0%, #D6D9C8 100%)', motif: 'tree'
   }
 ];

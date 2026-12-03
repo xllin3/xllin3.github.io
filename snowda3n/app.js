@@ -291,7 +291,7 @@
     }
   }
   $('play').addEventListener('click', () => togglePlay());
-  audio.addEventListener('timeupdate', () => setNow(playIdx, fmt(audio.currentTime) + ' / ' + fmt(audio.duration)));
+  audio.addEventListener('timeupdate', () => { setNow(playIdx, fmt(audio.currentTime) + ' / ' + fmt(audio.duration)); syncLyrics(); });
   audio.addEventListener('ended', () => { setPlaying(false); playSong((playIdx + 1) % N); });
 
   function barsLoop() {
@@ -342,6 +342,63 @@
     setLink($('st-bili'), bili);
     setLink($('st-ne'), ne);
     $('st-play').textContent = (body.classList.contains('playing') && playIdx === i) ? '暂停' : '播放';
+    renderLyrics(s.lyrics || '');
+  }
+
+  // ── lyrics (plain text or LRC) ──
+  const lyricsEl = $('lyrics');
+  let lyricLines = [];
+  let lyricOn = -1;
+  function renderLyrics(text) {
+    lyricLines = [];
+    lyricOn = -1;
+    lyricsEl.innerHTML = '';
+    lyricsEl.scrollTop = 0;
+    const raw = text.replace(/\r/g, '').trim();
+    if (!raw) {
+      lyricsEl.className = 'lyrics untimed';
+      lyricsEl.innerHTML = '<p class="empty">歌词待补充</p>';
+      return;
+    }
+    let timed = false;
+    raw.split('\n').forEach((line) => {
+      if (/^\[(ar|ti|al|by|offset|length|re|ve):/i.test(line.trim())) return;
+      const stamps = [];
+      const content = line.replace(/\[(\d{1,2}):(\d{1,2}(?:\.\d{1,3})?)\]/g, (m, mm, ss) => { stamps.push(+mm * 60 + parseFloat(ss)); return ''; }).trim();
+      if (!content && !stamps.length) { lyricLines.push({ t: null, text: '' }); return; }
+      if (stamps.length) { timed = true; stamps.forEach((t) => lyricLines.push({ t: t, text: content })); }
+      else lyricLines.push({ t: null, text: content });
+    });
+    if (timed) lyricLines = lyricLines.filter((l) => l.t !== null || l.text === '').sort((a, b) => (a.t ?? 1e9) - (b.t ?? 1e9)).filter((l) => l.t !== null);
+    lyricsEl.className = 'lyrics' + (timed ? '' : ' untimed');
+    lyricLines.forEach((l, i) => {
+      const p = document.createElement('p');
+      if (!l.text) { p.className = 'gap'; }
+      else p.textContent = l.text;
+      if (l.t !== null) {
+        p.dataset.t = l.t;
+        p.addEventListener('click', () => {
+          if (playIdx !== stageIdx || audio.paused) playSong(stageIdx);
+          if (SONGS[stageIdx].audio) audio.currentTime = l.t;
+        });
+      }
+      l.el = p;
+      lyricsEl.appendChild(p);
+    });
+  }
+  function syncLyrics() {
+    if (stage.hidden || playIdx !== stageIdx || !lyricLines.length || lyricLines[0].t === null) return;
+    const t = audio.currentTime;
+    let k = -1;
+    for (let i = 0; i < lyricLines.length; i++) { if (lyricLines[i].t <= t + 0.15) k = i; else break; }
+    if (k === lyricOn) return;
+    if (lyricOn >= 0 && lyricLines[lyricOn]) lyricLines[lyricOn].el.classList.remove('on');
+    lyricOn = k;
+    if (k >= 0) {
+      const el = lyricLines[k].el;
+      el.classList.add('on');
+      lyricsEl.scrollTo({ top: el.offsetTop - lyricsEl.offsetTop - lyricsEl.clientHeight / 2 + el.clientHeight / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
   }
   function openStage(i) {
     lastFocus = document.activeElement;
