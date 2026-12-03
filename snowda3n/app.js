@@ -48,6 +48,7 @@
       case 'ink': return '<i class="mo ink"></i><i class="mo seal"></i>';
       case 'leaf': return '<svg class="mo leaf" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="rgba(23,24,28,.55)" stroke-width="1"><path d="M50 138 C 48 100, 30 60, 8 30" vector-effect="non-scaling-stroke"/><path d="M50 138 C 54 96, 70 64, 94 44" vector-effect="non-scaling-stroke"/><path d="M50 138 C 50 90, 56 50, 44 6" vector-effect="non-scaling-stroke"/></g><circle cx="44" cy="8" r="2.2" fill="#B8862A"/></svg>';
       case 'crescent': return '<svg class="mo crescent" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 12 A 38 38 0 1 0 62 88 A 30 30 0 1 1 62 12 Z" fill="rgba(255,255,255,.35)" stroke="rgba(23,24,28,.5)" stroke-width="1" vector-effect="non-scaling-stroke"/><circle cx="84" cy="22" r="1.6" fill="#B8862A"/></svg>';
+      case 'tree': return '<svg class="mo leaf" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="rgba(23,24,28,.55)" stroke-width="1"><path d="M50 138 L 50 40" vector-effect="non-scaling-stroke"/><path d="M50 96 C 40 84, 30 80, 18 78" vector-effect="non-scaling-stroke"/><path d="M50 78 C 62 66, 72 62, 86 60" vector-effect="non-scaling-stroke"/><path d="M50 58 C 42 46, 36 40, 28 34" vector-effect="non-scaling-stroke"/><path d="M50 40 C 54 28, 58 20, 64 10" vector-effect="non-scaling-stroke"/></g><circle cx="64" cy="10" r="2.2" fill="#B8862A"/></svg>';
       default: return '';
     }
   }

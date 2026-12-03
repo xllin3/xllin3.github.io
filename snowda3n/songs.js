@@ -69,6 +69,12 @@ window.SONGS = [
     credits: '词曲 残雪', meta: '原创',
     poster: '', audio: '', bvid: '', bilibili: '', netease: '',
     art: 'linear-gradient(180deg, #EEEAF4 0%, #D5CFE5 100%)', motif: 'crescent'
+  },
+  {
+    no: '08', title: '如今我正变成我自己的树', kind: 'COVER',
+    credits: '词曲 残雪', meta: '民谣 · Becoming My Own Tree',
+    poster: '', audio: '', bvid: '', bilibili: '', netease: '',
+    art: 'linear-gradient(180deg, #EDEEE6 0%, #D6D9C8 100%)', motif: 'tree'
   }
 ];
 
