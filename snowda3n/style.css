@@ -88,7 +88,7 @@ svg.mo.crescent { left: 50%; top: 46%; width: calc(var(--u) * 46); height: calc(
 .cap-meta { margin: 6px 0 0; font-size: 12px; opacity: .75; }
 .cap-open { pointer-events: auto; margin-top: 10px; min-height: 44px; padding: 0 14px; border: 0; background: transparent; font-family: var(--display); font-weight: 700; font-size: 12px; cursor: pointer; }
 .round { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: rgba(255,255,255,.5); display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.arrows { position: fixed; left: 40px; top: 42vh; z-index: 30; display: flex; gap: 10px; }
+.arrows { display: none; }
 .index { position: fixed; right: 40px; top: 50%; transform: translateY(-60%); z-index: 30; display: flex; flex-direction: column; gap: 2px; }
 .index button { display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 44px; padding: 0; border: 0; background: transparent; font-family: var(--display); font-weight: 700; font-size: 12px; cursor: pointer; }
 .index .lbl { opacity: 0; font-family: var(--sans); font-weight: 500; transition: opacity .3s; }
@@ -164,7 +164,7 @@ svg.mo.crescent { left: 50%; top: 46%; width: calc(var(--u) * 46); height: calc(
   .ring { top: 2vh; }
   .caption { top: 54vh; }
   .cap-title { font-size: 30px; }
-  .arrows { left: 50%; top: auto; bottom: 108px; transform: translateX(-50%); }
+  .arrows { display: flex; gap: 10px; position: fixed; z-index: 30; left: 50%; bottom: 108px; transform: translateX(-50%); }
   .index, .hint { display: none; }
   .player { left: 12px; right: 12px; bottom: 16px; gap: 12px; padding: 8px 12px; }
   .now { flex: 0 1 120px; }
