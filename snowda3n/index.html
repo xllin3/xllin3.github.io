@@ -7,71 +7,111 @@
 <meta name="description" content="Snowda3n（残雪）的原创歌曲与代码影像。">
 <meta property="og:title" content="Snowda3n · 残雪">
 <meta property="og:description" content="原创歌曲与代码影像">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%2317181C' stroke-width='1.5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='16' fill='%236D5BD0'%3E3%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F0F1F3' stroke='%2317181C' stroke-width='1.5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%236D5BD0'%3E3%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Syne+Mono&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&family=Syne:wght@700&family=Syne+Mono&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="bg" aria-hidden="true">
+  <span class="band"></span>
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
 </div>
-<div class="globe-wrap" aria-hidden="true"><div class="globe" id="globe"></div></div>
+<svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
 
-<header class="top">
-  <div>
-    <h1 class="name" id="name"></h1>
-    <p class="tagline" id="tagline"></p>
-  </div>
-  <nav class="nav" aria-label="主导航">
-    <a href="#ring-area">songs</a>
-    <a href="#" id="about-link">about</a>
-    <a data-link="bilibili" target="_blank" rel="noopener">bilibili ↗</a>
-    <a data-link="netease" target="_blank" rel="noopener">netease ↗</a>
-  </nav>
-</header>
+<div class="page">
+  <header class="top">
+    <div class="meta-row mono" aria-hidden="true"><span>SNOWDA3N</span><span class="dots">· · · · · · · · · <b>✦</b> · · · · · · · · ·</span><span>残雪</span></div>
+    <nav class="nav" aria-label="主导航">
+      <a href="#series">series</a><a href="#player">player</a><a href="#films">films</a><a href="#links">links</a>
+    </nav>
+  </header>
 
-<main>
-  <section class="ring-area" id="ring-area" aria-label="歌曲轨道，左右方向键切换，回车打开">
-    <div class="ring" id="ring"></div>
+  <section class="hero" aria-label="Snowda3n">
+    <img class="flake-big" src="img/flake.svg" alt="" aria-hidden="true">
+    <img class="flake f1" src="img/flake.svg" alt="" aria-hidden="true">
+    <img class="flake f2" src="img/flake.svg" alt="" aria-hidden="true">
+    <img class="flake f3" src="img/flake.svg" alt="" aria-hidden="true">
+    <img class="flake f4" src="img/flake.svg" alt="" aria-hidden="true">
+    <div class="ht-clip" aria-hidden="true"><img class="ht" src="img/halftone.webp" alt=""></div>
+    <img class="figure" src="img/figure.webp" alt="" aria-hidden="true">
+    <p class="v-name" aria-hidden="true">残雪</p>
+    <h1 class="name">snowda<span class="acc">3</span>n</h1>
+    <p class="motto">雪在天亮之前</p>
+    <div class="hero-foot mono" aria-hidden="true"><span>COMPOSE · LYRIC · ARRANGE · CODE</span><span>↓ SERIES / PLAYER / FILMS</span><span>MELBOURNE 2026.12</span></div>
   </section>
 
-  <div class="caption" aria-live="polite">
-    <p class="cap-no" id="cap-no"></p>
-    <p class="cap-title" id="cap-title"></p>
-    <p class="cap-meta" id="cap-meta"></p>
-    <button class="cap-open" id="cap-open" type="button"></button>
-  </div>
+  <main class="middle">
+    <img class="landscape" src="img/landscape.jpg" alt="" aria-hidden="true">
 
-  <div class="arrows">
-    <button type="button" class="round" id="prev" aria-label="上一首"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="round" id="next" aria-label="下一首"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
+    <section class="sec" id="series" aria-labelledby="series-h">
+      <div class="sec-head"><h2 class="h2" id="series-h">series<small>系列</small></h2><span class="mono note">点歌名 · 下面的播放器转到那一首</span></div>
+      <div id="series-list"></div>
+    </section>
 
-  <nav class="index" id="index" aria-label="歌曲索引"></nav>
-</main>
+    <section class="sec" id="player" aria-labelledby="player-h">
+      <div class="sec-head"><h2 class="h2" id="player-h">player<small>播放</small></h2><span class="mono note">拖动转盘 · 点正面封面看歌词 / PV</span></div>
+      <div class="deck">
+        <img class="flake f5" src="img/flake.svg" alt="" aria-hidden="true">
+        <div class="ring-area" id="ring-area" tabindex="0" aria-label="歌曲转盘，左右方向键切换，回车打开">
+          <div class="ring" id="ring"></div>
+        </div>
+        <div class="console" aria-live="polite">
+          <p class="mono cap-no" id="cap-no"></p>
+          <p class="cap-title" id="cap-title"></p>
+          <p class="cap-meta" id="cap-meta"></p>
+          <div class="controls">
+            <button type="button" class="round" id="prev" aria-label="上一首"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="play" id="play" aria-label="播放">
+              <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7V5Z"/></svg>
+              <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 5v14"/><path d="M16 5v14"/></svg>
+            </button>
+            <button type="button" class="round" id="next" aria-label="下一首"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="track">
+            <span class="mono" id="t-cur">0:00</span>
+            <div class="bars" id="bars" aria-hidden="true"></div>
+            <span class="mono" id="t-dur">--:--</span>
+          </div>
+          <button type="button" class="open-btn" id="cap-open"></button>
+        </div>
+      </div>
+    </section>
 
-<footer class="player">
-  <button type="button" class="play" id="play" aria-label="播放">
-    <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5l11 7-11 7V5Z"/></svg>
-    <svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5v14"/><path d="M16 5v14"/></svg>
-  </button>
-  <div class="now">
-    <span class="now-title" id="now-title"></span>
-    <span class="now-sub" id="now-sub"></span>
-  </div>
-  <div class="bars" id="bars" aria-hidden="true"></div>
-  <span class="hint">拖动 / 滚轮 / ← → 转动轨道</span>
-</footer>
+    <section class="sec" id="films" aria-labelledby="films-h">
+      <div class="sec-head"><h2 class="h2" id="films-h">films<small>影像</small></h2><span class="mono note">P5.JS · PV / MV</span></div>
+      <div class="figs" id="figs"></div>
+    </section>
+
+    <section class="sec" id="links" aria-labelledby="links-h">
+      <div class="sec-head"><h2 class="h2" id="links-h">links<small>在别处</small></h2><span class="mono note">FIND SNOWDA3N</span></div>
+      <div class="link-row">
+        <div class="who"><img src="img/avatar.jpg" alt="残雪的头像" width="72" height="72"><span><b>残雪</b><span class="mono">@SNOWDA3N</span></span></div>
+        <a class="lk" data-link="bilibili" target="_blank" rel="noopener"><span>bilibili</span><i></i><span class="mono">↗</span></a>
+        <a class="lk" data-link="netease" target="_blank" rel="noopener"><span>netease</span><i></i><span class="mono">↗</span></a>
+        <a class="lk" data-link="email"><span>email</span><i></i><span class="mono">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ending">
+    <div class="strips" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+    <img class="flake f6" src="img/flake.svg" alt="" aria-hidden="true">
+    <div class="end-text">
+      <p class="end-name" aria-hidden="true">snowda<span class="acc">3</span>n</p>
+      <p class="motto">雪在天亮之前</p>
+      <p class="thanks">谢谢收听。新歌和影像会陆续放在这里。</p>
+    </div>
+    <div class="end-foot mono"><span>SNOWDA3N</span><span>· · · · · <b>✦</b> · · · · ·</span><a href="#">2026.12 · TOP ↑</a></div>
+  </footer>
+</div>
 
 <div class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="st-title" hidden>
-  <button type="button" class="round close" id="close" aria-label="关闭">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
-  </button>
+  <button type="button" class="round close" id="close" aria-label="关闭"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   <div class="stage-media-wrap"><div class="media" id="media"></div></div>
   <div class="stage-info">
-    <p class="cap-no" id="st-no"></p>
+    <p class="mono" id="st-no"></p>
     <h2 class="st-title" id="st-title"></h2>
     <p class="st-meta" id="st-meta"></p>
     <div class="st-actions">
@@ -79,10 +119,7 @@
       <a class="pill" id="st-bili" target="_blank" rel="noopener">bilibili ↗</a>
       <a class="pill" id="st-ne" target="_blank" rel="noopener">netease ↗</a>
     </div>
-    <div class="lyrics-wrap">
-      <p class="cap-no">LYRICS · 歌词</p>
-      <div class="lyrics" id="lyrics" tabindex="0" aria-label="歌词"></div>
-    </div>
+    <div class="lyrics-wrap"><p class="mono">LYRICS · 歌词</p><div class="lyrics" id="lyrics" tabindex="0" aria-label="歌词"></div></div>
     <div class="st-nav">
       <button type="button" class="round" id="st-prev" aria-label="上一首"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="round" id="st-next" aria-label="下一首"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -90,26 +127,8 @@
   </div>
 </div>
 
-<div class="stage" id="about" role="dialog" aria-modal="true" aria-labelledby="ab-title" hidden>
-  <button type="button" class="round close" id="about-close" aria-label="关闭">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
-  </button>
-  <div class="about-body">
-    <p class="cap-no">ABOUT</p>
-    <h2 class="st-title" id="ab-title">残雪</h2>
-    <p>Snowda3n，本名残雪。写古风，写 City Pop，也写民谣；作曲、编曲、填词，再用代码给每首歌拍一部影像。</p>
-    <p class="about-links">
-      <a data-link="bilibili" target="_blank" rel="noopener">bilibili ↗</a>
-      <a data-link="netease" target="_blank" rel="noopener">netease ↗</a>
-      <a data-link="email">email ↗</a>
-    </p>
-  </div>
-</div>
-
 <audio id="audio" preload="none"></audio>
-<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
-
-<script src="songs.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="songs.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
