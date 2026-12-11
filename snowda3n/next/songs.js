@@ -36,6 +36,7 @@ window.SITE = {
 // 系列（网页上从上到下的顺序）。新增系列：在这里加一条，再给歌曲填对应的 series
 window.SERIES = [
   { id: 'original', name: '原创曲', en: 'Originals' },
+  { id: 'cover', name: '翻唱', en: 'Covers' },
   { id: 'ost', name: 'OST / 同人', en: 'OST & Fan Works' }
 ];
 
@@ -48,8 +49,8 @@ window.SONGS = [
     art: 'linear-gradient(180deg, #ECEEF1 0%, #CDD2DA 100%)', motif: 'sphere'
   },
   {
-    no: '02', title: '浓缩蓝鲸', kind: 'MV', series: 'original',
-    credits: '词曲 残雪', meta: 'MV 制作中',
+    no: '02', title: '浓缩蓝鲸', kind: 'MV', series: 'cover',
+    credits: '原唱 裘德 · 词 万一 · 曲 裘德 · 翻唱 残雪', meta: 'MV 制作中',
     poster: '', audio: '', bvid: '', bilibili: '', netease: '',
     lyrics: ``,
     art: 'linear-gradient(180deg, #DDE6F1 0%, #A3B8D4 100%)', motif: 'horizon'
